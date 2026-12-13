@@ -12,6 +12,7 @@ import glyphMap from '../glyphmaps/MaterialDesignIcons.json'
 export const MaterialDesignIcons = createIconSet(glyphMap, {
 	postScriptName: 'MaterialDesignIcons',
 	font,
+	metrics: { unitsPerEm: 512, ascent: 448, descent: -64 },
 })
 
 export type MaterialDesignIconsIconName = keyof typeof glyphMap

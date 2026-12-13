@@ -25,18 +25,34 @@ export type IconProps<Name extends string> = Omit<ComponentProps<typeof Text>, M
 	color?: ColorValue
 }
 
+/**
+ * Vertical metrics of an icon font, in font units, from its `head` and `hhea` tables. With them a
+ * glyph's box can be placed exactly: at font size `s` the em box is `s` tall, its top sits
+ * `ascent / unitsPerEm * s` above the baseline, and its bottom `-descent / unitsPerEm * s` below.
+ */
+export type FontMetrics = {
+	unitsPerEm: number
+	ascent: number
+	/** Negative: the distance below the baseline. */
+	descent: number
+}
+
 export type CreateIconSetOptions = {
 	/** PostScript name of the font, used to label the component in React DevTools. */
 	postScriptName: string
 	/** The set's `.ttf` imported as a NitroUI font asset. */
 	font: FontAsset
+	/** The font's vertical metrics, for libraries that align icons with text. */
+	metrics?: FontMetrics
 }
 
 export type IconComponent<GM extends GlyphMap> = ((
 	props: IconProps<Extract<keyof GM, string>>,
 ) => ReactElement) & {
 	displayName: string
+	postScriptName: string
 	font: FontAsset
+	metrics: FontMetrics | undefined
 	/** Whether the set contains an icon with this name. */
 	hasIcon: (name: string) => name is Extract<keyof GM, string>
 	/** The string drawn for an icon, or `?` when the set has no icon with this name. */
@@ -44,9 +60,13 @@ export type IconComponent<GM extends GlyphMap> = ((
 	getRawGlyphMap: () => GM
 }
 
+/** The icon names of an icon set, for example `IconNameOf<typeof Iconoir>`. */
+export type IconNameOf<Set> =
+	Set extends IconComponent<infer GM> ? Extract<keyof GM, string> : never
+
 export function createIconSet<GM extends GlyphMap>(
 	glyphMap: GM,
-	{ postScriptName, font }: CreateIconSetOptions,
+	{ postScriptName, font, metrics }: CreateIconSetOptions,
 ): IconComponent<GM> {
 	type Name = Extract<keyof GM, string>
 
@@ -71,7 +91,9 @@ export function createIconSet<GM extends GlyphMap>(
 
 	return Object.assign(Icon, {
 		displayName: `Icon(${postScriptName})`,
+		postScriptName,
 		font,
+		metrics,
 		hasIcon: (name: string): name is Name => Object.hasOwn(glyphMap, name),
 		getGlyph: (name: Name) => resolveGlyph(glyphMap, name),
 		getRawGlyphMap: () => glyphMap,

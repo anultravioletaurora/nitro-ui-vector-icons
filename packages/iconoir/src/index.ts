@@ -12,6 +12,7 @@ import glyphMap from '../glyphmaps/Iconoir.json'
 export const Iconoir = createIconSet(glyphMap, {
 	postScriptName: 'Iconoir',
 	font,
+	metrics: { unitsPerEm: 2400, ascent: 2100, descent: -300 },
 })
 
 export type IconoirIconName = keyof typeof glyphMap

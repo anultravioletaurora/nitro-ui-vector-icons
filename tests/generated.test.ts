@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'fs'
 import { join } from 'path'
 import { packageDirectories, readGeneratorConfig } from '../scripts/lib/config'
+import { readFontMetrics } from '../scripts/lib/font-metrics'
 
 const root = join(import.meta.dir, '..')
 
@@ -46,6 +47,17 @@ for (const packageDir of packageDirectories(root)) {
 					expect(manifest.exports[entry]).toBe(`./src/${set.entry}.ts`)
 					const source = readFileSync(join(packageDir, 'src', `${set.entry}.ts`), 'utf8')
 					expect(source).toContain(`export const ${set.componentName} = createIconSet(`)
+				})
+
+				test("passes the font's vertical metrics", () => {
+					const { unitsPerEm, ascent, descent } = readFontMetrics(
+						join(packageDir, set.font),
+					)
+					const source = readFileSync(join(packageDir, 'src', `${set.entry}.ts`), 'utf8')
+					expect(source).toContain(
+						`metrics: { unitsPerEm: ${unitsPerEm}, ascent: ${ascent}, descent: ${descent} },`,
+					)
+					expect(ascent - descent).toBe(unitsPerEm)
 				})
 
 				if (set.mode === 'svg') {
