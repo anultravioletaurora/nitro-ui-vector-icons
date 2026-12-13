@@ -1,0 +1,32 @@
+{
+	"name": "nitro-ui-vector-icons-monorepo",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"setup:python": "python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt",
+		"generate": "bun scripts/generate.ts",
+		"verify": "bun scripts/verify.ts",
+		"version": "bun scripts/version.ts",
+		"release": "bun scripts/release.ts",
+		"site:build": "bun scripts/site.ts",
+		"site:serve": "bun scripts/site.ts && bunx serve@14.2.4 site/dist",
+		"typecheck": "tsc -p tsconfig.json",
+		"test": "bun test",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"devDependencies": {
+		"@mdi/font": "7.4.47",
+		"@mdi/svg": "7.4.47",
+		"@types/bun": "1.4.5",
+		"@types/react": "19.3.0",
+		"iconoir": "7.12.2",
+		"nitro-ui-renderer": "0.6.1",
+		"prettier": "3.10.2",
+		"react": "19.3.0",
+		"typescript": "6.0.3"
+	}
+}

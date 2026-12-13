@@ -1,0 +1,26 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.4.2
+            - uses: actions/setup-python@v7
+              with:
+                  python-version: '3.13'
+                  cache: pip
+                  cache-dependency-path: scripts/requirements.txt
+            - run: bun install --frozen-lockfile
+            - run: bun run setup:python
+            - run: bun run typecheck
+            - run: bun run format:check
+            - run: bun test
+            - run: bun run verify

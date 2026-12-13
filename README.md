@@ -1,0 +1,148 @@
+# NitroUI Vector Icons
+
+Icon packs for [NitroUI](https://github.com/margelo/nitro-ui), modelled on
+[react-native-vector-icons](https://github.com/oblador/react-native-vector-icons). Each pack
+ships every icon twice:
+
+- as a **font glyph component**, for icons picked by name at runtime, sized with `size` and
+  coloured with `color`;
+- as an **SVG**, for places NitroUI wants an image, such as `tabBarIcon` and `Image`.
+
+**[Browse the icons →](https://anultravioletaurora.github.io/nitro-ui-vector-icons/)**
+
+| Package                                                                          | Icons                            | Upstream           |
+| -------------------------------------------------------------------------------- | -------------------------------- | ------------------ |
+| [`@nitro-ui-vector-icons/material-design-icons`](packages/material-design-icons) | 7,447                            | `@mdi/font` 7.4.47 |
+| [`@nitro-ui-vector-icons/iconoir`](packages/iconoir)                             | 1,383 regular, 288 solid         | `iconoir` 7.12.2   |
+| [`@nitro-ui-vector-icons/common`](packages/common)                               | `createIconSet` for custom fonts |                    |
+
+## Usage
+
+```sh
+bun add @nitro-ui-vector-icons/iconoir
+```
+
+```tsx
+import Iconoir from '@nitro-ui-vector-icons/iconoir'
+import IconoirSolid from '@nitro-ui-vector-icons/iconoir/solid'
+import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
+
+<Iconoir name='home' size={24} color='#4F8EF7' />
+<IconoirSolid name='play' size={24} />
+<MaterialDesignIcons name='jellyfish-outline' size={24} />
+```
+
+The component is a NitroUI `Text` drawing one glyph. It takes `name`, `size` (default 12),
+`color` (default black) and passes the other `Text` props, such as `layout` and `style`, through.
+Names are typed from the glyph map, and every package exports its name type, for example
+`IconoirIconName`.
+
+Each component also has `hasIcon(name)`, `getGlyph(name)`, `getRawGlyphMap()` and `font`.
+
+### Images and tab bars
+
+Import the SVG for an icon by name. The NitroUI bundler turns it into an image loader:
+
+```tsx
+import home from '@nitro-ui-vector-icons/iconoir/svg/regular/home.svg'
+import library from '@nitro-ui-vector-icons/material-design-icons/svg/music-box-multiple-outline.svg'
+
+;<Tab.Screen name='Home' component={Home} options={{ tabBarIcon: home }} />
+```
+
+Only the SVGs you import end up in your app.
+
+### Custom icon fonts
+
+```tsx
+import { createIconSet } from '@nitro-ui-vector-icons/common'
+import font from './assets/MyIcons.ttf'
+import glyphMap from './assets/MyIcons.json'
+
+export const MyIcons = createIconSet(glyphMap, { postScriptName: 'MyIcons', font })
+```
+
+## Differences from react-native-vector-icons
+
+- **No `getImageSource`.** NitroUI has no API for rendering a glyph to an image. Import the icon's
+  SVG instead (see above); it needs no native code and works with `tabBarIcon` directly.
+- **No dynamic font loading.** Fonts are bundled at build time by the NitroUI bundler.
+- **Font scaling on Android.** react-native-vector-icons sets `allowFontScaling={false}`, so icons
+  ignore the system font size. NitroUI 0.6.1's `Text` has no such prop, and Android sizes text in
+  sp, so icons there grow with the system font size. If your NitroUI build adds `allowFontScaling`
+  to `Text`, pass it to the icon and it is forwarded.
+- **MDI `blank` is left out.** `@mdi/font` lists `blank` in its CSS, but the font has no glyph for
+  it, so it would draw a missing-glyph box.
+- **Iconoir is a generated font.** Iconoir ships stroked SVGs and no font. The generator expands
+  each stroke into an exact outline with [picosvg](https://github.com/googlefonts/picosvg) and
+  [skia-pathops](https://github.com/fonttools/skia-pathops), then builds the font with
+  [fontTools](https://github.com/fonttools/fonttools). It does not trace bitmaps, so curves stay
+  exact. The font uses the same metrics as MDI's (ascent ⅞ em, descent ⅛ em, square advance), so
+  icons from both packs line up at the same size. The SVGs in `svg/` are the same outlines, fill
+  only.
+
+## Development
+
+```sh
+bun install
+bun run setup:python   # Python venv with fontTools, picosvg and skia-pathops, for generate/verify
+bun run generate       # rebuild every pack, or `bun run generate iconoir`
+bun run verify         # every glyph map entry is in the font, and has an SVG
+bun test
+bun run typecheck
+bun run format
+bun run site:serve     # build and serve the icon browser locally
+```
+
+Upstream versions are pinned in the root `package.json`. To update a pack, bump its upstream
+dependency, run `bun run generate <pack>` and `bun run verify`, and commit the result. Iconoir
+codepoints are kept stable across updates: an icon keeps the codepoint it shipped with, and new
+icons get new codepoints.
+
+### Releasing
+
+All packages share one version.
+
+```sh
+bun run version 0.2.0   # set every package to 0.2.0
+git commit -am "Release v0.2.0"
+```
+
+Merging that commit to `main` runs the Release workflow. It publishes each package whose version
+is not on npm yet (`common` first) with npm trusted publishing and provenance. It then tags
+`v0.2.0` and creates a GitHub release. The release notes list the published packages, the commits
+since the previous tag, and GitHub's generated list of merged pull requests and contributors
+(categories in `.github/release.yml`). Run the workflow by hand from the Actions tab to retry a
+release; packages and releases that already exist are skipped.
+
+To publish from your machine instead, run `npm login` and `bun run release --no-tag`. The next run
+of the workflow creates the tag and release. `bun run release --dry-run` shows what would happen.
+
+### Adding a pack
+
+Add the upstream package as a dev dependency, then create `packages/<name>/` with a
+`package.json` and a `generator.json` like the existing ones:
+
+- `"mode": "font"` redistributes an upstream `.ttf` and reads the glyph map from its CSS, as
+  react-native-vector-icons does for most packs.
+- `"mode": "svg"` builds a font from a directory of SVGs.
+
+Add the pack's author and license to `scripts/site.ts`, and give the package a `LICENSE` that
+says which files the upstream license covers.
+
+## Licenses and attribution
+
+The code in this repository is MIT licensed (see [LICENSE](LICENSE)). Its API, glyph map format
+and package layout follow [react-native-vector-icons](https://github.com/oblador/react-native-vector-icons)
+by Joel Arvidsson (MIT), whose copyright notice is kept in each package's `LICENSE`.
+
+The icons belong to their authors and keep their own licenses. Each package ships them alongside
+the files they cover:
+
+| Pack                                                            | Author                                     | License                                                                                                                                                                 | Shipped as                                                                   |
+| --------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Material Design Icons](https://pictogrammers.com/library/mdi/) | [Pictogrammers](https://pictogrammers.com) | Font and icons: Apache 2.0. Stylesheet the glyph map is read from: MIT ([Pictogrammers Free License](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE)) | `LICENSE-mdi`, `LICENSE-Apache-2.0`; font and SVGs unmodified                |
+| [Iconoir](https://iconoir.com)                                  | Luca Burgio                                | [MIT](https://github.com/iconoir-icons/iconoir/blob/main/LICENSE)                                                                                                       | `LICENSE-iconoir`; the font's `name` table carries the copyright and license |
+
+This project is not affiliated with Pictogrammers, Iconoir or the react-native-vector-icons
+maintainers.

@@ -1,0 +1,38 @@
+{
+	"upstream": {
+		"package": "iconoir",
+		"license": "node_modules/iconoir/LICENSE",
+		"licenseFile": "LICENSE-iconoir"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "Iconoir",
+			"entry": "index",
+			"familyName": "Iconoir",
+			"postScriptName": "Iconoir",
+			"svgSource": "node_modules/iconoir/icons/regular",
+			"font": "fonts/Iconoir.ttf",
+			"glyphMap": "glyphmaps/Iconoir.json",
+			"svgOutput": "svg/regular"
+		},
+		{
+			"mode": "svg",
+			"componentName": "IconoirSolid",
+			"entry": "solid",
+			"familyName": "Iconoir Solid",
+			"postScriptName": "Iconoir-Solid",
+			"svgSource": "node_modules/iconoir/icons/solid",
+			"font": "fonts/IconoirSolid.ttf",
+			"glyphMap": "glyphmaps/IconoirSolid.json",
+			"svgOutput": "svg/solid"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) 2021 Luca Burgio",
+		"licenseDescription": "Icons from Iconoir (https://iconoir.com) by Luca Burgio, licensed under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE",
+		"designer": "Luca Burgio",
+		"designerURL": "https://iconoir.com"
+	}
+}

@@ -1,0 +1,7 @@
+packages/*/glyphmaps/
+packages/*/fonts/
+packages/*/svg/
+packages/*/LICENSE*
+LICENSES/
+site/dist/
+bun.lock

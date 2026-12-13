@@ -1,0 +1,35 @@
+{
+	"name": "@nitro-ui-vector-icons/common",
+	"version": "0.1.0",
+	"description": "Shared createIconSet for NitroUI vector icon packages",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"src",
+		"LICENSE",
+		"README.md"
+	],
+	"peerDependencies": {
+		"nitro-ui-renderer": ">=0.6.1",
+		"react": ">=19"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anultravioletaurora/nitro-ui-vector-icons.git",
+		"directory": "packages/common"
+	},
+	"homepage": "https://anultravioletaurora.github.io/nitro-ui-vector-icons/",
+	"keywords": [
+		"nitro-ui",
+		"icons",
+		"vector-icons",
+		"icon-font"
+	],
+	"publishConfig": {
+		"access": "public"
+	}
+}

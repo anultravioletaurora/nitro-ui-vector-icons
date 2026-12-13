@@ -1,0 +1,19 @@
+changelog:
+    exclude:
+        labels:
+            - skip-changelog
+        authors:
+            - dependabot
+    categories:
+        - title: Icon packs
+          labels:
+              - icons
+        - title: Features
+          labels:
+              - enhancement
+        - title: Fixes
+          labels:
+              - bug
+        - title: Other changes
+          labels:
+              - '*'

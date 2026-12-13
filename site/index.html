@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>NitroUI Vector Icons</title>
+		<meta
+			name="description"
+			content="Browse the icon packs for NitroUI: Material Design Icons and Iconoir, as icon font components and per-icon SVGs." />
+		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<header class="masthead">
+			<div class="masthead-inner">
+				<div>
+					<h1>NitroUI Vector Icons</h1>
+					<p class="lede">
+						Icon packs for <a href="https://github.com/margelo/nitro-ui">NitroUI</a>,
+						modelled on
+						<a href="https://github.com/oblador/react-native-vector-icons"
+							>react-native-vector-icons</a
+						>. Every icon ships as a font glyph component and as an SVG for tab bars and
+						other image slots.
+					</p>
+				</div>
+				<a
+					class="repo-link"
+					href="https://github.com/anultravioletaurora/nitro-ui-vector-icons"
+					>GitHub</a
+				>
+			</div>
+		</header>
+
+		<main>
+			<div class="toolbar">
+				<nav class="sets" id="sets" aria-label="Icon sets"></nav>
+				<label class="search">
+					<span class="visually-hidden">Search icons</span>
+					<input
+						id="search"
+						type="search"
+						placeholder="Search icons"
+						autocomplete="off"
+						spellcheck="false" />
+				</label>
+			</div>
+			<p class="pack-info" id="pack-info"></p>
+			<p class="result-count" id="result-count" aria-live="polite"></p>
+			<div class="grid" id="grid" role="list"></div>
+			<div id="sentinel" aria-hidden="true"></div>
+		</main>
+
+		<aside class="detail" id="detail" hidden aria-labelledby="detail-name">
+			<div class="detail-inner">
+				<button class="detail-close" id="detail-close" type="button" aria-label="Close">
+					×
+				</button>
+				<div class="detail-preview" id="detail-preview" aria-hidden="true"></div>
+				<h2 id="detail-name"></h2>
+				<p class="detail-meta" id="detail-meta"></p>
+				<div class="snippet">
+					<div class="snippet-head">
+						<span>Component</span
+						><button type="button" data-copy="component">Copy</button>
+					</div>
+					<pre><code id="snippet-component"></code></pre>
+				</div>
+				<div class="snippet">
+					<div class="snippet-head">
+						<span>Image (tab bars, <code>Image</code>)</span
+						><button type="button" data-copy="image">Copy</button>
+					</div>
+					<pre><code id="snippet-image"></code></pre>
+				</div>
+				<a class="download" id="detail-download" download>Download SVG</a>
+			</div>
+		</aside>
+
+		<footer class="footer" id="footer"></footer>
+
+		<script type="module" src="app.js"></script>
+	</body>
+</html>

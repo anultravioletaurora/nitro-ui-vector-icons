@@ -1,0 +1,50 @@
+{
+	"name": "@nitro-ui-vector-icons/iconoir",
+	"version": "0.1.0",
+	"description": "Iconoir icons for NitroUI, as an icon font component and as per-icon SVGs",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./solid": "./src/solid.ts",
+		"./svg/*.svg": "./svg/*.svg",
+		"./glyphmaps/*.json": "./glyphmaps/*.json",
+		"./fonts/*.ttf": "./fonts/*.ttf",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"src",
+		"fonts",
+		"glyphmaps",
+		"svg",
+		"LICENSE",
+		"LICENSE-iconoir",
+		"README.md"
+	],
+	"dependencies": {
+		"@nitro-ui-vector-icons/common": "workspace:^"
+	},
+	"peerDependencies": {
+		"nitro-ui-renderer": ">=0.6.1",
+		"react": ">=19"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anultravioletaurora/nitro-ui-vector-icons.git",
+		"directory": "packages/iconoir"
+	},
+	"homepage": "https://anultravioletaurora.github.io/nitro-ui-vector-icons/#iconoir",
+	"keywords": [
+		"nitro-ui",
+		"icons",
+		"iconoir",
+		"icon-font"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"upstream": {
+		"package": "iconoir",
+		"version": "7.12.2"
+	}
+}

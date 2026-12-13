@@ -1,0 +1,51 @@
+{
+	"name": "@nitro-ui-vector-icons/material-design-icons",
+	"version": "0.1.0",
+	"description": "Material Design Icons for NitroUI, as an icon font component and as per-icon SVGs",
+	"license": "MIT AND Apache-2.0",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./svg/*.svg": "./svg/*.svg",
+		"./glyphmaps/*.json": "./glyphmaps/*.json",
+		"./fonts/*.ttf": "./fonts/*.ttf",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"src",
+		"fonts",
+		"glyphmaps",
+		"svg",
+		"LICENSE",
+		"LICENSE-mdi",
+		"LICENSE-Apache-2.0",
+		"README.md"
+	],
+	"dependencies": {
+		"@nitro-ui-vector-icons/common": "workspace:^"
+	},
+	"peerDependencies": {
+		"nitro-ui-renderer": ">=0.6.1",
+		"react": ">=19"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anultravioletaurora/nitro-ui-vector-icons.git",
+		"directory": "packages/material-design-icons"
+	},
+	"homepage": "https://anultravioletaurora.github.io/nitro-ui-vector-icons/#material-design-icons",
+	"keywords": [
+		"nitro-ui",
+		"icons",
+		"material-design-icons",
+		"mdi",
+		"icon-font"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"upstream": {
+		"package": "@mdi/font",
+		"version": "7.4.47"
+	}
+}

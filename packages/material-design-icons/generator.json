@@ -1,0 +1,23 @@
+{
+	"upstream": {
+		"package": "@mdi/font",
+		"license": "node_modules/@mdi/font/LICENSE",
+		"licenseFile": "LICENSE-mdi",
+		"apacheLicense": true
+	},
+	"iconSets": [
+		{
+			"mode": "font",
+			"componentName": "MaterialDesignIcons",
+			"entry": "index",
+			"fontSource": "node_modules/@mdi/font/fonts/materialdesignicons-webfont.ttf",
+			"css": "node_modules/@mdi/font/css/materialdesignicons.css",
+			"cssPrefix": ".mdi-",
+			"svgSource": "node_modules/@mdi/svg/svg",
+			"font": "fonts/MaterialDesignIcons.ttf",
+			"glyphMap": "glyphmaps/MaterialDesignIcons.json",
+			"svgOutput": "svg",
+			"exclude": ["blank"]
+		}
+	]
+}
