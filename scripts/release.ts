@@ -6,6 +6,7 @@
  *   bun run release            publish unpublished packages, then tag and release
  *   bun run release --no-tag   publish only (for a manual publish from your machine)
  *   bun run release --dry-run  show what would happen
+ *   bun run release --otp=123456  pass a one-time password when npm cannot prompt for one
  *
  * In GitHub Actions npm authenticates with trusted publishing (OIDC) and adds provenance.
  */
@@ -15,6 +16,7 @@ import { join } from 'path'
 
 const root = join(import.meta.dir, '..')
 const args = new Set(process.argv.slice(2))
+const otp = process.argv.find((arg) => arg.startsWith('--otp='))?.slice('--otp='.length)
 const dryRun = args.has('--dry-run')
 const tagRelease = !args.has('--no-tag')
 const inActions = process.env.GITHUB_ACTIONS === 'true'
@@ -75,6 +77,7 @@ function publish(w: Workspace) {
 		const tarball = join(out, readdirSync(out)[0]!)
 		const cmd = ['npm', 'publish', tarball, '--access', 'public']
 		if (inActions) cmd.push('--provenance')
+		if (otp) cmd.push(`--otp=${otp}`)
 		console.log(`Publishing ${w.name}@${w.version}`)
 		if (!dryRun) {
 			const result = Bun.spawnSync(cmd, { stdio: ['inherit', 'inherit', 'inherit'] })
