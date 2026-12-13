@@ -37,7 +37,17 @@ The component is a NitroUI `Text` drawing one glyph. It takes `name`, `size` (de
 Names are typed from the glyph map, and every package exports its name type, for example
 `IconoirIconName`.
 
-Each component also has `hasIcon(name)`, `getGlyph(name)`, `getRawGlyphMap()` and `font`.
+Each component also has `hasIcon(name)`, `getGlyph(name)`, `getRawGlyphMap()`, `font`,
+`postScriptName` and `metrics` (the font's units per em, ascent and descent). `IconNameOf<typeof
+Iconoir>` gives the name type of any set.
+
+### Theming
+
+The components take plain colours and numbers and know nothing about themes. A theming library
+can read `font`, `metrics` and `getRawGlyphMap()` from any set and draw it with its own text
+component, so theme colours, size tokens and baseline alignment come from the library.
+[Clutch](https://github.com/anultravioletaurora/Clutch), which is in design, is planned to work
+this way.
 
 ### Images and tab bars
 
