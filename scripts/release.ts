@@ -76,7 +76,10 @@ function publish(w: Workspace) {
 		const cmd = ['npm', 'publish', tarball, '--access', 'public']
 		if (inActions) cmd.push('--provenance')
 		console.log(`Publishing ${w.name}@${w.version}`)
-		if (!dryRun) run(cmd)
+		if (!dryRun) {
+			const result = Bun.spawnSync(cmd, { stdio: ['inherit', 'inherit', 'inherit'] })
+			if (result.exitCode !== 0) throw new Error(`Publishing ${w.name}@${w.version} failed`)
+		}
 	} finally {
 		rmSync(out, { recursive: true, force: true })
 	}
