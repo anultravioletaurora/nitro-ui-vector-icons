@@ -120,9 +120,9 @@ git commit -am "Release v0.2.0"
 
 Merging that commit to `main` runs the Release workflow. It publishes each package whose version
 is not on npm yet (`common` first) with npm trusted publishing and provenance. It then tags
-`v0.2.0` and creates a GitHub release. The release notes list the published packages, the commits
-since the previous tag, and GitHub's generated list of merged pull requests and contributors
-(categories in `.github/release.yml`). Run the workflow by hand from the Actions tab to retry a
+`v0.2.0` and creates a GitHub release. The release notes list the published packages, any commits
+pushed straight to `main` since the previous tag (other than release commits), and GitHub's
+generated list of merged pull requests and contributors (categories in `.github/release.yml`). Run the workflow by hand from the Actions tab to retry a
 release; packages and releases that already exist are skipped.
 
 To publish from your machine instead, run `npm login` and `bun run release --no-tag`. The next run

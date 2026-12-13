@@ -96,11 +96,14 @@ function previousTag(tag: string): string | undefined {
 function releaseNotes(tag: string, target: string, published: Workspace[]): string {
 	const previous = previousTag(tag)
 	const range = previous ? `${previous}..HEAD` : 'HEAD'
+	// Commits pushed straight to main. Merged pull requests are listed by GitHub's notes below.
 	const commits = run([
 		'git',
 		'log',
 		'--first-parent',
 		'--no-merges',
+		'--invert-grep',
+		'--grep=^Release v',
 		'--format=- %s (%h)',
 		range,
 		'--',
@@ -130,8 +133,7 @@ function releaseNotes(tag: string, target: string, published: Workspace[]): stri
 	return [
 		'## Packages',
 		packages,
-		'## Commits',
-		commits || '_No commits since the last release._',
+		...(commits ? ['## Commits', commits] : []),
 		generated.trim(),
 	].join('\n\n')
 }
