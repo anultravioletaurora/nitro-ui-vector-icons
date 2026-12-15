@@ -1,0 +1,53 @@
+{
+	"name": "@nitro-ui-vector-icons/phosphor",
+	"version": "0.3.0",
+	"description": "Phosphor icons for NitroUI, as an icon font component and as per-icon SVGs",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./thin": "./src/thin.ts",
+		"./light": "./src/light.ts",
+		"./bold": "./src/bold.ts",
+		"./fill": "./src/fill.ts",
+		"./svg/*.svg": "./svg/*.svg",
+		"./glyphmaps/*.json": "./glyphmaps/*.json",
+		"./fonts/*.ttf": "./fonts/*.ttf",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"src",
+		"fonts",
+		"glyphmaps",
+		"svg",
+		"LICENSE",
+		"LICENSE-phosphor",
+		"README.md"
+	],
+	"dependencies": {
+		"@nitro-ui-vector-icons/common": "workspace:^"
+	},
+	"peerDependencies": {
+		"nitro-ui-renderer": ">=0.6.1",
+		"react": ">=19"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anultravioletaurora/nitro-ui-vector-icons.git",
+		"directory": "packages/phosphor"
+	},
+	"homepage": "https://anultravioletaurora.github.io/nitro-ui-vector-icons/#set=phosphor",
+	"keywords": [
+		"nitro-ui",
+		"icons",
+		"phosphor",
+		"icon-font"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"upstream": {
+		"package": "@phosphor-icons/core",
+		"version": "2.1.1"
+	}
+}

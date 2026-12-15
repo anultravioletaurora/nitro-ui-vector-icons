@@ -10,11 +10,17 @@ ships every icon twice:
 
 **[Browse the icons →](https://anultravioletaurora.github.io/nitro-ui-vector-icons/)**
 
-| Package                                                                          | Icons                            | Upstream           |
-| -------------------------------------------------------------------------------- | -------------------------------- | ------------------ |
-| [`@nitro-ui-vector-icons/material-design-icons`](packages/material-design-icons) | 7,447                            | `@mdi/font` 7.4.47 |
-| [`@nitro-ui-vector-icons/iconoir`](packages/iconoir)                             | 1,383 regular, 288 solid         | `iconoir` 7.12.2   |
-| [`@nitro-ui-vector-icons/common`](packages/common)                               | `createIconSet` for custom fonts |                    |
+| Package                                                                          | Icons                                      | Upstream               |
+| -------------------------------------------------------------------------------- | ------------------------------------------ | ---------------------- |
+| [`@nitro-ui-vector-icons/material-design-icons`](packages/material-design-icons) | Material Design Icons                      | `@mdi/font`            |
+| [`@nitro-ui-vector-icons/bootstrap-icons`](packages/bootstrap-icons)             | Bootstrap Icons                            | `bootstrap-icons`      |
+| [`@nitro-ui-vector-icons/heroicons`](packages/heroicons)                         | Heroicons: outline, solid                  | `heroicons`            |
+| [`@nitro-ui-vector-icons/iconoir`](packages/iconoir)                             | Iconoir: regular, solid                    | `iconoir`              |
+| [`@nitro-ui-vector-icons/ionicons`](packages/ionicons)                           | Ionicons                                   | `ionicons`             |
+| [`@nitro-ui-vector-icons/lucide`](packages/lucide)                               | Lucide                                     | `lucide-static`        |
+| [`@nitro-ui-vector-icons/phosphor`](packages/phosphor)                           | Phosphor: regular, thin, light, bold, fill | `@phosphor-icons/core` |
+| [`@nitro-ui-vector-icons/tabler`](packages/tabler)                               | Tabler Icons: outline, filled              | `@tabler/icons`        |
+| [`@nitro-ui-vector-icons/common`](packages/common)                               | `createIconSet` for custom fonts           |                        |
 
 ## Usage
 
@@ -83,13 +89,13 @@ export const MyIcons = createIconSet(glyphMap, { postScriptName: 'MyIcons', font
   to `Text`, pass it to the icon and it is forwarded.
 - **MDI `blank` is left out.** `@mdi/font` lists `blank` in its CSS, but the font has no glyph for
   it, so it would draw a missing-glyph box.
-- **Iconoir is a generated font.** Iconoir ships stroked SVGs and no font. The generator expands
-  each stroke into an exact outline with [picosvg](https://github.com/googlefonts/picosvg) and
+- **Every font but MDI's is generated.** The generator starts from upstream's SVGs. It expands each
+  stroke into an exact outline with [picosvg](https://github.com/googlefonts/picosvg) and
   [skia-pathops](https://github.com/fonttools/skia-pathops), then builds the font with
   [fontTools](https://github.com/fonttools/fonttools). It does not trace bitmaps, so curves stay
-  exact. The font uses the same metrics as MDI's (ascent ⅞ em, descent ⅛ em, square advance), so
-  icons from both packs line up at the same size. The SVGs in `svg/` are the same outlines, fill
-  only.
+  exact. The fonts use the same metrics as MDI's (ascent ⅞ em, descent ⅛ em, square advance), so
+  icons from different packs line up at the same size. The SVGs in `svg/` are the same outlines,
+  fill only.
 
 ## Development
 
@@ -104,9 +110,10 @@ bun run format
 bun run site:serve     # build and serve the icon browser locally
 ```
 
-Upstream versions are pinned in the root `package.json`. To update a pack, bump its upstream
-dependency, run `bun run generate <pack>` and `bun run verify`, and commit the result. Iconoir
-codepoints are kept stable across updates: an icon keeps the codepoint it shipped with, and new
+Upstream versions are pinned in the root `package.json`. The Update icons workflow checks for new
+ones every Monday, regenerates the packs and opens a pull request. To update a pack by hand, bump its
+upstream dependency, run `bun run generate <pack>` and `bun run verify`, and commit the result. Generated
+fonts' codepoints are kept stable across updates: an icon keeps the codepoint it shipped with, and new
 icons get new codepoints.
 
 ### Releasing
@@ -124,6 +131,9 @@ is not on npm yet (`common` first) with npm trusted publishing and provenance. I
 pushed straight to `main` since the previous tag (other than release commits), and GitHub's
 generated list of merged pull requests and contributors (categories in `.github/release.yml`). Run the workflow by hand from the Actions tab to retry a
 release; packages and releases that already exist are skipped.
+
+npm only accepts trusted publishing for a package that exists, so publish a new pack's first version
+from your machine, then add this repository's `release.yml` as its trusted publisher on npm.
 
 To publish from your machine instead, run `npm login` and `bun run release --no-tag`. The next run
 of the workflow creates the tag and release. `bun run release --dry-run` shows what would happen.
@@ -149,10 +159,19 @@ by Joel Arvidsson (MIT), whose copyright notice is kept in each package's `LICEN
 The icons belong to their authors and keep their own licenses. Each package ships them alongside
 the files they cover:
 
-| Pack                                                            | Author                                     | License                                                                                                                                                                 | Shipped as                                                                   |
-| --------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [Material Design Icons](https://pictogrammers.com/library/mdi/) | [Pictogrammers](https://pictogrammers.com) | Font and icons: Apache 2.0. Stylesheet the glyph map is read from: MIT ([Pictogrammers Free License](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE)) | `LICENSE-mdi`, `LICENSE-Apache-2.0`; font and SVGs unmodified                |
-| [Iconoir](https://iconoir.com)                                  | Luca Burgio                                | [MIT](https://github.com/iconoir-icons/iconoir/blob/main/LICENSE)                                                                                                       | `LICENSE-iconoir`; the font's `name` table carries the copyright and license |
+| Pack                                                            | Author                                                                                      | License                                                                                                                                                                 | Shipped as                                                                           |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Material Design Icons](https://pictogrammers.com/library/mdi/) | [Pictogrammers](https://pictogrammers.com)                                                  | Font and icons: Apache 2.0. Stylesheet the glyph map is read from: MIT ([Pictogrammers Free License](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE)) | `LICENSE-mdi`, `LICENSE-Apache-2.0`; font and SVGs unmodified                        |
+| [Iconoir](https://iconoir.com)                                  | Luca Burgio                                                                                 | [MIT](https://github.com/iconoir-icons/iconoir/blob/main/LICENSE)                                                                                                       | `LICENSE-iconoir`; the font's `name` table carries the copyright and license         |
+| [Bootstrap Icons](https://icons.getbootstrap.com)               | [The Bootstrap Authors](https://github.com/twbs/icons/graphs/contributors)                  | [MIT](https://github.com/twbs/icons/blob/main/LICENSE)                                                                                                                  | `LICENSE-bootstrap-icons`; the font's `name` table carries the copyright and license |
+| [Heroicons](https://heroicons.com)                              | [Tailwind Labs](https://github.com/tailwindlabs)                                            | [MIT](https://github.com/tailwindlabs/heroicons/blob/master/LICENSE)                                                                                                    | `LICENSE-heroicons`; the font's `name` table carries the copyright and license       |
+| [Ionicons](https://ionic.io/ionicons)                           | [Ionic](https://ionic.io)                                                                   | [MIT](https://github.com/ionic-team/ionicons/blob/main/LICENSE)                                                                                                         | `LICENSE-ionicons`; the font's `name` table carries the copyright and license        |
+| [Lucide](https://lucide.dev)                                    | [Lucide Icons and Contributors](https://github.com/lucide-icons/lucide/graphs/contributors) | [ISC, and MIT for the icons from Feather](https://github.com/lucide-icons/lucide/blob/main/LICENSE)                                                                     | `LICENSE-lucide`; the font's `name` table carries the copyright and license          |
+| [Phosphor](https://phosphoricons.com)                           | [Phosphor Icons](https://github.com/phosphor-icons)                                         | [MIT](https://github.com/phosphor-icons/core/blob/main/LICENSE)                                                                                                         | `LICENSE-phosphor`; the font's `name` table carries the copyright and license        |
+| [Tabler Icons](https://tabler.io/icons)                         | [Paweł Kuna](https://github.com/codecalm)                                                   | [MIT](https://github.com/tabler/tabler-icons/blob/main/LICENSE)                                                                                                         | `LICENSE-tabler`; the font's `name` table carries the copyright and license          |
 
-This project is not affiliated with Pictogrammers, Iconoir or the react-native-vector-icons
+Brand and logo icons show trademarks of their owners. The licenses cover the drawings, not the
+trademarks.
+
+This project is not affiliated with the authors of these icons or the react-native-vector-icons
 maintainers.

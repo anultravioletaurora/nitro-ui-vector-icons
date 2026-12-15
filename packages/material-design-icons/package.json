@@ -1,6 +1,6 @@
 {
 	"name": "@nitro-ui-vector-icons/material-design-icons",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Material Design Icons for NitroUI, as an icon font component and as per-icon SVGs",
 	"license": "MIT AND Apache-2.0",
 	"type": "module",

@@ -1,0 +1,27 @@
+{
+	"upstream": {
+		"package": "lucide-static",
+		"license": "node_modules/lucide-static/LICENSE",
+		"licenseFile": "LICENSE-lucide"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "Lucide",
+			"entry": "index",
+			"familyName": "Lucide",
+			"postScriptName": "Lucide",
+			"svgSource": "node_modules/lucide-static/icons",
+			"font": "fonts/Lucide.ttf",
+			"glyphMap": "glyphmaps/Lucide.json",
+			"svgOutput": "svg"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) 2026 Lucide Icons and Contributors; Copyright (c) 2013-present Cole Bemis",
+		"licenseDescription": "Icons from Lucide (https://lucide.dev), licensed under the ISC License, with icons derived from Feather by Cole Bemis under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+		"designer": "Lucide Icons and Contributors",
+		"designerURL": "https://lucide.dev"
+	}
+}

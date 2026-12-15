@@ -45,6 +45,7 @@ function buildFromSvgs(
 		svgOutputDirectory: join(packageDir, set.svgOutput),
 		familyName: set.familyName,
 		postScriptName: set.postScriptName,
+		nameSuffix: set.nameSuffix,
 		version,
 		fontRevision: version.split('.').slice(0, 2).join('.'),
 		description: `${set.familyName} ${version} icon font for NitroUI`,

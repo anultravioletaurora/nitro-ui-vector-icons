@@ -16,6 +16,8 @@ export interface IconSetConfig {
 	font: string
 	glyphMap: string
 	svgOutput: string
+	/** Part of each SVG's file name to leave out of the icon name, such as Phosphor's `-bold`. */
+	nameSuffix?: string
 	/** Names the upstream CSS lists that the font cannot draw, such as MDI's `blank`. */
 	exclude?: string[]
 }

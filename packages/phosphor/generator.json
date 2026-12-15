@@ -1,0 +1,75 @@
+{
+	"upstream": {
+		"package": "@phosphor-icons/core",
+		"license": "node_modules/@phosphor-icons/core/LICENSE",
+		"licenseFile": "LICENSE-phosphor"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "Phosphor",
+			"entry": "index",
+			"familyName": "Phosphor",
+			"postScriptName": "Phosphor",
+			"svgSource": "node_modules/@phosphor-icons/core/assets/regular",
+			"font": "fonts/Phosphor.ttf",
+			"glyphMap": "glyphmaps/Phosphor.json",
+			"svgOutput": "svg/regular"
+		},
+		{
+			"mode": "svg",
+			"componentName": "PhosphorThin",
+			"entry": "thin",
+			"familyName": "Phosphor Thin",
+			"postScriptName": "Phosphor-Thin",
+			"svgSource": "node_modules/@phosphor-icons/core/assets/thin",
+			"font": "fonts/PhosphorThin.ttf",
+			"glyphMap": "glyphmaps/PhosphorThin.json",
+			"svgOutput": "svg/thin",
+			"nameSuffix": "-thin"
+		},
+		{
+			"mode": "svg",
+			"componentName": "PhosphorLight",
+			"entry": "light",
+			"familyName": "Phosphor Light",
+			"postScriptName": "Phosphor-Light",
+			"svgSource": "node_modules/@phosphor-icons/core/assets/light",
+			"font": "fonts/PhosphorLight.ttf",
+			"glyphMap": "glyphmaps/PhosphorLight.json",
+			"svgOutput": "svg/light",
+			"nameSuffix": "-light"
+		},
+		{
+			"mode": "svg",
+			"componentName": "PhosphorBold",
+			"entry": "bold",
+			"familyName": "Phosphor Bold",
+			"postScriptName": "Phosphor-Bold",
+			"svgSource": "node_modules/@phosphor-icons/core/assets/bold",
+			"font": "fonts/PhosphorBold.ttf",
+			"glyphMap": "glyphmaps/PhosphorBold.json",
+			"svgOutput": "svg/bold",
+			"nameSuffix": "-bold"
+		},
+		{
+			"mode": "svg",
+			"componentName": "PhosphorFill",
+			"entry": "fill",
+			"familyName": "Phosphor Fill",
+			"postScriptName": "Phosphor-Fill",
+			"svgSource": "node_modules/@phosphor-icons/core/assets/fill",
+			"font": "fonts/PhosphorFill.ttf",
+			"glyphMap": "glyphmaps/PhosphorFill.json",
+			"svgOutput": "svg/fill",
+			"nameSuffix": "-fill"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) 2023 Phosphor Icons",
+		"licenseDescription": "Icons from Phosphor (https://phosphoricons.com) by Phosphor Icons, licensed under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+		"designer": "Phosphor Icons",
+		"designerURL": "https://phosphoricons.com"
+	}
+}

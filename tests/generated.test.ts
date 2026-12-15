@@ -6,6 +6,9 @@ import { readFontMetrics } from '../scripts/lib/font-metrics'
 
 const root = join(import.meta.dir, '..')
 
+/** JavaScript lists keys that are integers first, such as the icon `123`. */
+const inKeyOrder = (names: string[]) => Object.keys(Object.fromEntries(names.map((n) => [n, 0])))
+
 for (const packageDir of packageDirectories(root)) {
 	const config = readGeneratorConfig(packageDir)
 	const manifest = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8'))
@@ -30,7 +33,7 @@ for (const packageDir of packageDirectories(root)) {
 
 				test('has a sorted glyph map with unique codepoints', () => {
 					expect(names.length).toBeGreaterThan(0)
-					expect(names).toEqual([...names].sort())
+					expect(names).toEqual(inKeyOrder([...names].sort()))
 					expect(new Set(Object.values(glyphMap)).size).toBe(names.length)
 				})
 
@@ -39,7 +42,7 @@ for (const packageDir of packageDirectories(root)) {
 						.filter((f) => f.endsWith('.svg'))
 						.map((f) => f.slice(0, -4))
 						.sort()
-					expect(svgs).toEqual(names)
+					expect(inKeyOrder(svgs)).toEqual(names)
 				})
 
 				test('exports its entry point', () => {
@@ -74,7 +77,7 @@ for (const packageDir of packageDirectories(root)) {
 							const svg = readFileSync(join(dir, file), 'utf8')
 							expect(svg).not.toContain('stroke')
 							expect(svg).toMatch(
-								/^<svg [^>]*viewBox="0 0 24 24"><path d="M[^"]+"\/><\/svg>\n$/,
+								/^<svg [^>]*width="24" height="24" viewBox="0 0 (\d+) \1"><path d="M[^"]+"\/><\/svg>\n$/,
 							)
 						}
 					})
