@@ -1,7 +1,6 @@
 # @nitro-ui-vector-icons/iconoir
 
-[Iconoir](https://iconoir.com) icons for NitroUI: 1,383 regular and 288 solid icons, as icon font
-components and as SVGs. [Browse them](https://anultravioletaurora.github.io/nitro-ui-vector-icons/#set=iconoir).
+[Iconoir](https://iconoir.com) icons for NitroUI: regular and solid, as icon font components and as SVGs. [Browse them](https://anultravioletaurora.github.io/nitro-ui-vector-icons/#set=iconoir).
 
 ```tsx
 import Iconoir from '@nitro-ui-vector-icons/iconoir'

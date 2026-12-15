@@ -1,7 +1,7 @@
 # @nitro-ui-vector-icons/material-design-icons
 
 [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers for NitroUI:
-7,447 icons as an icon font component and as SVGs.
+as an icon font component and as SVGs.
 [Browse them](https://anultravioletaurora.github.io/nitro-ui-vector-icons/#set=material-design-icons).
 
 ```tsx

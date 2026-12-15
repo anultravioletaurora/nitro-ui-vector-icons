@@ -8,6 +8,7 @@ Usage: python svg_font.py <config.json>
 """
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -32,7 +33,9 @@ KNOCKOUT_COLOURS = {"white", "#fff", "#ffffff"}
 
 
 def svg_outline(svg_path: Path) -> tuple[pathops.Path, tuple[float, float, float]]:
-    svg = SVG.parse(str(svg_path)).topicosvg()
+    # picosvg reads plain numbers only, and Ionicons writes `stroke-width="32px"`.
+    source = re.sub(r'(\d)px"', r'\1"', svg_path.read_text())
+    svg = SVG.fromstring(source).topicosvg()
     min_x, min_y, width, height = svg.view_box()
     if width != height:
         raise ValueError(f"{svg_path.name}: viewBox must be square, got {width}x{height}")
@@ -71,8 +74,9 @@ def outline_svg(outline: pathops.Path, view_box: tuple[float, float, float]) -> 
     pen = SVGPathPen(None, ntos=lambda n: f"{round(n, 3):g}")
     outline.draw(pen)
     view = f"{min_x:g} {min_y:g} {size:g} {size:g}"
+    # 24 points whatever the upstream grid, since image slots draw an SVG at its own size.
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size:g}" height="{size:g}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" '
         f'viewBox="{view}"><path d="{pen.getCommands()}"/></svg>\n'
     )
 
@@ -96,7 +100,8 @@ def build(config: dict) -> None:
     glyphmap_path = Path(config["glyphMap"])
 
     previous = json.loads(glyphmap_path.read_text()) if glyphmap_path.exists() else {}
-    svgs = {p.stem: p for p in sorted(svg_dir.glob("*.svg"))}
+    suffix = config.get("nameSuffix", "")
+    svgs = {p.stem.removesuffix(suffix): p for p in sorted(svg_dir.glob("*.svg"))}
     codepoints = assign_codepoints(list(svgs), previous)
 
     svg_output = Path(config["svgOutputDirectory"])

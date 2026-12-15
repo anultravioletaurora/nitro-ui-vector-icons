@@ -1,0 +1,27 @@
+{
+	"upstream": {
+		"package": "bootstrap-icons",
+		"license": "node_modules/bootstrap-icons/LICENSE",
+		"licenseFile": "LICENSE-bootstrap-icons"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "BootstrapIcons",
+			"entry": "index",
+			"familyName": "Bootstrap Icons",
+			"postScriptName": "BootstrapIcons",
+			"svgSource": "node_modules/bootstrap-icons/icons",
+			"font": "fonts/BootstrapIcons.ttf",
+			"glyphMap": "glyphmaps/BootstrapIcons.json",
+			"svgOutput": "svg"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) 2019-2024 The Bootstrap Authors",
+		"licenseDescription": "Icons from Bootstrap Icons (https://icons.getbootstrap.com) by The Bootstrap Authors, licensed under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/twbs/icons/blob/main/LICENSE",
+		"designer": "The Bootstrap Authors",
+		"designerURL": "https://icons.getbootstrap.com"
+	}
+}

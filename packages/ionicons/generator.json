@@ -1,0 +1,27 @@
+{
+	"upstream": {
+		"package": "ionicons",
+		"license": "node_modules/ionicons/LICENSE",
+		"licenseFile": "LICENSE-ionicons"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "Ionicons",
+			"entry": "index",
+			"familyName": "Ionicons",
+			"postScriptName": "Ionicons",
+			"svgSource": "node_modules/ionicons/dist/svg",
+			"font": "fonts/Ionicons.ttf",
+			"glyphMap": "glyphmaps/Ionicons.json",
+			"svgOutput": "svg"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) 2015-present Ionic (http://ionic.io/)",
+		"licenseDescription": "Icons from Ionicons (https://ionic.io/ionicons) by Ionic, licensed under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/ionic-team/ionicons/blob/main/LICENSE",
+		"designer": "Ionic",
+		"designerURL": "https://ionic.io/ionicons"
+	}
+}

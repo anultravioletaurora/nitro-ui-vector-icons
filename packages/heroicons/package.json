@@ -1,0 +1,50 @@
+{
+	"name": "@nitro-ui-vector-icons/heroicons",
+	"version": "0.2.0",
+	"description": "Heroicons for NitroUI, as an icon font component and as per-icon SVGs",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./solid": "./src/solid.ts",
+		"./svg/*.svg": "./svg/*.svg",
+		"./glyphmaps/*.json": "./glyphmaps/*.json",
+		"./fonts/*.ttf": "./fonts/*.ttf",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"src",
+		"fonts",
+		"glyphmaps",
+		"svg",
+		"LICENSE",
+		"LICENSE-heroicons",
+		"README.md"
+	],
+	"dependencies": {
+		"@nitro-ui-vector-icons/common": "workspace:^"
+	},
+	"peerDependencies": {
+		"nitro-ui-renderer": ">=0.6.1",
+		"react": ">=19"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anultravioletaurora/nitro-ui-vector-icons.git",
+		"directory": "packages/heroicons"
+	},
+	"homepage": "https://anultravioletaurora.github.io/nitro-ui-vector-icons/#set=heroicons",
+	"keywords": [
+		"nitro-ui",
+		"icons",
+		"heroicons",
+		"icon-font"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"upstream": {
+		"package": "heroicons",
+		"version": "2.2.0"
+	}
+}

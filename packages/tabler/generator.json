@@ -1,0 +1,38 @@
+{
+	"upstream": {
+		"package": "@tabler/icons",
+		"license": "node_modules/@tabler/icons/LICENSE",
+		"licenseFile": "LICENSE-tabler"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "Tabler",
+			"entry": "index",
+			"familyName": "Tabler Icons",
+			"postScriptName": "Tabler-Icons",
+			"svgSource": "node_modules/@tabler/icons/icons/outline",
+			"font": "fonts/Tabler.ttf",
+			"glyphMap": "glyphmaps/Tabler.json",
+			"svgOutput": "svg/outline"
+		},
+		{
+			"mode": "svg",
+			"componentName": "TablerFilled",
+			"entry": "filled",
+			"familyName": "Tabler Icons Filled",
+			"postScriptName": "Tabler-Icons-Filled",
+			"svgSource": "node_modules/@tabler/icons/icons/filled",
+			"font": "fonts/TablerFilled.ttf",
+			"glyphMap": "glyphmaps/TablerFilled.json",
+			"svgOutput": "svg/filled"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) 2020-2026 Paweł Kuna",
+		"licenseDescription": "Icons from Tabler Icons (https://tabler.io/icons) by Paweł Kuna, licensed under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+		"designer": "Paweł Kuna",
+		"designerURL": "https://tabler.io/icons"
+	}
+}

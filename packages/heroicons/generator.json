@@ -1,0 +1,38 @@
+{
+	"upstream": {
+		"package": "heroicons",
+		"license": "node_modules/heroicons/LICENSE",
+		"licenseFile": "LICENSE-heroicons"
+	},
+	"iconSets": [
+		{
+			"mode": "svg",
+			"componentName": "Heroicons",
+			"entry": "index",
+			"familyName": "Heroicons",
+			"postScriptName": "Heroicons",
+			"svgSource": "node_modules/heroicons/24/outline",
+			"font": "fonts/Heroicons.ttf",
+			"glyphMap": "glyphmaps/Heroicons.json",
+			"svgOutput": "svg/outline"
+		},
+		{
+			"mode": "svg",
+			"componentName": "HeroiconsSolid",
+			"entry": "solid",
+			"familyName": "Heroicons Solid",
+			"postScriptName": "Heroicons-Solid",
+			"svgSource": "node_modules/heroicons/24/solid",
+			"font": "fonts/HeroiconsSolid.ttf",
+			"glyphMap": "glyphmaps/HeroiconsSolid.json",
+			"svgOutput": "svg/solid"
+		}
+	],
+	"fontMetadata": {
+		"copyright": "Copyright (c) Tailwind Labs, Inc.",
+		"licenseDescription": "Icons from Heroicons (https://heroicons.com) by Tailwind Labs, licensed under the MIT License. Converted to a font by nitro-ui-vector-icons.",
+		"licenseURL": "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE",
+		"designer": "Tailwind Labs",
+		"designerURL": "https://heroicons.com"
+	}
+}
