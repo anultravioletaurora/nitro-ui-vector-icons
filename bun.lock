@@ -24,7 +24,7 @@
     },
     "packages/bootstrap-icons": {
       "name": "@nitro-ui-vector-icons/bootstrap-icons",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -35,7 +35,7 @@
     },
     "packages/common": {
       "name": "@nitro-ui-vector-icons/common",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "peerDependencies": {
         "nitro-ui-renderer": ">=0.6.1",
         "react": ">=19",
@@ -43,7 +43,7 @@
     },
     "packages/heroicons": {
       "name": "@nitro-ui-vector-icons/heroicons",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -54,7 +54,7 @@
     },
     "packages/iconoir": {
       "name": "@nitro-ui-vector-icons/iconoir",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -65,7 +65,7 @@
     },
     "packages/ionicons": {
       "name": "@nitro-ui-vector-icons/ionicons",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -76,7 +76,7 @@
     },
     "packages/lucide": {
       "name": "@nitro-ui-vector-icons/lucide",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -87,7 +87,7 @@
     },
     "packages/material-design-icons": {
       "name": "@nitro-ui-vector-icons/material-design-icons",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -98,7 +98,7 @@
     },
     "packages/phosphor": {
       "name": "@nitro-ui-vector-icons/phosphor",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -109,7 +109,7 @@
     },
     "packages/tabler": {
       "name": "@nitro-ui-vector-icons/tabler",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },

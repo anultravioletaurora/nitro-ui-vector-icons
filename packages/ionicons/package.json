@@ -1,6 +1,6 @@
 {
 	"name": "@nitro-ui-vector-icons/ionicons",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Ionicons for NitroUI, as an icon font component and as per-icon SVGs",
 	"license": "MIT",
 	"type": "module",
