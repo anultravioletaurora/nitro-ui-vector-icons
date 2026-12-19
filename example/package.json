@@ -1,0 +1,33 @@
+{
+	"name": "vector-icons-example",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"postinstall": "nitro-ui prepare",
+		"start": "nitro-ui start",
+		"ios": "nitro-ui ios",
+		"android": "nitro-ui android",
+		"test:ios": "nitro-ui test --platform ios --test-timeout 30000",
+		"test:android": "nitro-ui test --platform android --test-timeout 30000",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@nitro-ui-vector-icons/bootstrap-icons": "workspace:*",
+		"@nitro-ui-vector-icons/heroicons": "workspace:*",
+		"@nitro-ui-vector-icons/iconoir": "workspace:*",
+		"@nitro-ui-vector-icons/ionicons": "workspace:*",
+		"@nitro-ui-vector-icons/lucide": "workspace:*",
+		"@nitro-ui-vector-icons/material-design-icons": "workspace:*",
+		"@nitro-ui-vector-icons/phosphor": "workspace:*",
+		"@nitro-ui-vector-icons/tabler": "workspace:*",
+		"nitro-ui-cli": "0.6.1",
+		"nitro-ui-core": "0.6.1",
+		"nitro-ui-renderer": "0.6.1",
+		"react": "19.3.0"
+	},
+	"devDependencies": {
+		"@types/react": "19.3.0",
+		"nitro-ui-harness": "0.6.1",
+		"typescript": "7.0.2"
+	}
+}

@@ -5,3 +5,6 @@ packages/*/LICENSE*
 LICENSES/
 site/dist/
 bun.lock
+example/ios/
+example/android/
+example/.nitro/
