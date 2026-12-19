@@ -116,6 +116,22 @@ upstream dependency, run `bun run generate <pack>` and `bun run verify`, and com
 fonts' codepoints are kept stable across updates: an icon keeps the codepoint it shipped with, and new
 icons get new codepoints.
 
+### Testing
+
+`bun test` runs the unit tests. Harness tests run inside the example app on a simulator or emulator.
+They check that every set's font loads and draws its glyphs at the right size, and that every
+package's SVGs decode:
+
+```sh
+cd example
+bun run test:ios
+bun run test:android
+bun run ios            # or run the example app, a gallery of every set
+```
+
+CI runs every unit and harness test file as its own job, so each shows up as a separate check on a
+pull request.
+
 ### Releasing
 
 All packages share one version.
