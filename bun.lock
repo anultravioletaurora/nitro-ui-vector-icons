@@ -26,6 +26,7 @@
       "name": "vector-icons-example",
       "dependencies": {
         "@nitro-ui-vector-icons/bootstrap-icons": "workspace:*",
+        "@nitro-ui-vector-icons/common": "workspace:*",
         "@nitro-ui-vector-icons/heroicons": "workspace:*",
         "@nitro-ui-vector-icons/iconoir": "workspace:*",
         "@nitro-ui-vector-icons/ionicons": "workspace:*",
