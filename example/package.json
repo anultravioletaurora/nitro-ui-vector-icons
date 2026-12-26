@@ -21,14 +21,14 @@
 		"@nitro-ui-vector-icons/material-design-icons": "workspace:*",
 		"@nitro-ui-vector-icons/phosphor": "workspace:*",
 		"@nitro-ui-vector-icons/tabler": "workspace:*",
-		"nitro-ui-cli": "0.6.1",
-		"nitro-ui-core": "0.6.1",
-		"nitro-ui-renderer": "0.6.1",
+		"nitro-ui-cli": "0.8.0",
+		"nitro-ui-core": "0.8.0",
+		"nitro-ui-renderer": "0.8.0",
 		"react": "19.3.0"
 	},
 	"devDependencies": {
 		"@types/react": "19.3.0",
-		"nitro-ui-harness": "0.6.1",
+		"nitro-ui-harness": "0.8.0",
 		"typescript": "7.0.2"
 	}
 }
