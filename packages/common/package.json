@@ -1,6 +1,6 @@
 {
 	"name": "@nitro-ui-vector-icons/common",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "Shared createIconSet for NitroUI vector icon packages",
 	"license": "MIT",
 	"type": "module",

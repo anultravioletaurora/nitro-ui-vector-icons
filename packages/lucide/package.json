@@ -1,6 +1,6 @@
 {
 	"name": "@nitro-ui-vector-icons/lucide",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "Lucide icons for NitroUI, as an icon font component and as per-icon SVGs",
 	"license": "MIT AND ISC",
 	"type": "module",
