@@ -24,10 +24,10 @@
 		"nitro-ui-cli": "0.8.0",
 		"nitro-ui-core": "0.8.0",
 		"nitro-ui-renderer": "0.8.0",
-		"react": "19.3.0"
+		"react": "19.3.1"
 	},
 	"devDependencies": {
-		"@types/react": "19.3.0",
+		"@types/react": "19.3.4",
 		"nitro-ui-harness": "0.8.0",
 		"typescript": "7.0.2"
 	}
