@@ -8,14 +8,14 @@
         "@mdi/font": "7.4.47",
         "@mdi/svg": "7.4.47",
         "@phosphor-icons/core": "2.1.1",
-        "@tabler/icons": "3.59.0",
-        "@types/bun": "1.4.5",
+        "@tabler/icons": "3.61.0",
+        "@types/bun": "1.5.0",
         "@types/react": "19.3.0",
         "bootstrap-icons": "1.13.2",
         "heroicons": "2.2.0",
         "iconoir": "7.12.2",
         "ionicons": "8.1.1",
-        "lucide-static": "1.93.0",
+        "lucide-static": "1.96.0",
         "nitro-ui-renderer": "0.8.0",
         "prettier": "3.10.3",
         "react": "19.3.0",
@@ -47,7 +47,7 @@
     },
     "packages/bootstrap-icons": {
       "name": "@nitro-ui-vector-icons/bootstrap-icons",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -58,7 +58,7 @@
     },
     "packages/common": {
       "name": "@nitro-ui-vector-icons/common",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "peerDependencies": {
         "nitro-ui-renderer": ">=0.6.1",
         "react": ">=19",
@@ -66,7 +66,7 @@
     },
     "packages/heroicons": {
       "name": "@nitro-ui-vector-icons/heroicons",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -77,7 +77,7 @@
     },
     "packages/iconoir": {
       "name": "@nitro-ui-vector-icons/iconoir",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -88,7 +88,7 @@
     },
     "packages/ionicons": {
       "name": "@nitro-ui-vector-icons/ionicons",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -99,7 +99,7 @@
     },
     "packages/lucide": {
       "name": "@nitro-ui-vector-icons/lucide",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -110,7 +110,7 @@
     },
     "packages/material-design-icons": {
       "name": "@nitro-ui-vector-icons/material-design-icons",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -121,7 +121,7 @@
     },
     "packages/phosphor": {
       "name": "@nitro-ui-vector-icons/phosphor",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -132,7 +132,7 @@
     },
     "packages/tabler": {
       "name": "@nitro-ui-vector-icons/tabler",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@nitro-ui-vector-icons/common": "workspace:^",
       },
@@ -281,11 +281,11 @@
 
     "@stencil/core": ["@stencil/core@4.45.6", "", { "optionalDependencies": { "@rollup/rollup-darwin-arm64": "4.44.0", "@rollup/rollup-darwin-x64": "4.44.0", "@rollup/rollup-linux-arm64-gnu": "4.44.0", "@rollup/rollup-linux-arm64-musl": "4.44.0", "@rollup/rollup-linux-x64-gnu": "4.44.0", "@rollup/rollup-linux-x64-musl": "4.44.0", "@rollup/rollup-win32-arm64-msvc": "4.44.0", "@rollup/rollup-win32-x64-msvc": "4.44.0" }, "bin": { "stencil": "bin/stencil" } }, "sha512-nmg+4zTPOc691c4+ZJvjuGBghGWLS98H23CtHWrry9tWWhCzXIsXnB3qwNB3Mr1xJcTDNiWitMclW7jxD7H1+g=="],
 
-    "@tabler/icons": ["@tabler/icons@3.59.0", "", {}, "sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w=="],
+    "@tabler/icons": ["@tabler/icons@3.61.0", "", {}, "sha512-WDY6TLfaGrMV4KP9w7YrHWupMK2pwVRYlQxinosm9v8LYGnpIvRh8rqg1CalUWfHZJUVbax23gFb/ndDjynyWg=="],
 
     "@ts-morph/common": ["@ts-morph/common@0.29.1", "", { "dependencies": { "minimatch": "^11.0.1", "path-browserify": "^1.0.1", "tinyglobby": "^0.2.14" } }, "sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q=="],
 
-    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+    "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
     "@types/hast": ["@types/hast@3.0.5", "", { "dependencies": { "@types/unist": "*" } }, "sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g=="],
 
@@ -351,7 +351,7 @@
 
     "brace-expansion": ["brace-expansion@5.1.6", "", { "dependencies": { "balanced-match": "^4.0.2" } }, "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw=="],
 
-    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+    "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
     "ccount": ["ccount@2.0.1", "", {}, "sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg=="],
 
@@ -405,7 +405,7 @@
 
     "launch-editor": ["launch-editor@2.14.2", "", { "dependencies": { "picocolors": "^1.1.1", "shell-quote": "^1.10.0" } }, "sha512-NHJEb30MGBCkmZXLZwz25t37QR4aY03ZzPYUJXOJaOa92uWwExI9SBQUuIznBYc1xkD7cJNGX7oc3Nl3sq2kQQ=="],
 
-    "lucide-static": ["lucide-static@1.93.0", "", {}, "sha512-8DDSwY2UG8jX19WMYLoLbpKphvJiRDcTua4E6S/vk6/HeMh6HupR49I5+UwYzIHvzS54Uoj+m719+O3cwzv09w=="],
+    "lucide-static": ["lucide-static@1.96.0", "", {}, "sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ=="],
 
     "mdast-util-to-hast": ["mdast-util-to-hast@13.2.2", "", { "dependencies": { "@types/hast": "^3.0.0", "@types/mdast": "^4.0.0", "@ungap/structured-clone": "^1.0.0", "devlop": "^1.0.0", "micromark-util-sanitize-uri": "^2.0.0", "trim-lines": "^3.0.0", "unist-util-position": "^5.0.0", "unist-util-visit": "^5.0.0", "vfile": "^6.0.0" } }, "sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg=="],
 
